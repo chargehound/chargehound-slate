@@ -15,7 +15,6 @@ includes:
   - disputes
   - integration
   - 2025-05-15/webhooks
-  - first_party_trust
   - standalone
   - braintree_direct
   - data_requests

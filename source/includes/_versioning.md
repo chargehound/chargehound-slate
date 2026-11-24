@@ -117,7 +117,8 @@ In this API version, we’ve cleaned up some attribute names in order to make th
 
 Documentation is available for all releases:
 
-* [2025-05-15 (Latest)](../2025-05-15/)
+* [2027-02-01 (Latest)](../2027-02-01/)
+* [2025-05-15](../2025-05-15/)
 * [2021-09-15](../2021-09-15/)
 * [2020-02-28](../2020-02-28/)
 * [2017-10-30](../2017-10-30/)
