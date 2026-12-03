@@ -245,7 +245,7 @@ chargehound.disputes.create(
 | id | string | required | The id of the dispute in your payment processor. |
 | charge | string | required | The id of the disputed charge in your payment processor. |
 | customer | string | optional | The id of the charged customer in your payment processor. |
-| reason | string | required | The bank provided reason for the dispute. One of `general`, `fraudulent`, `duplicate`, `subscription_canceled`, `product_unacceptable`, `product_not_received`, `unrecognized`, `credit_not_processed`, `incorrect_account_details`, `insufficient_funds`, `bank_cannot_process`, `debit_not_authorized`, `goods_services_returned_or_refused`, `goods_services_cancelled`, `transaction_amount_differs`, `retrieved`. |
+| reason | string | required | The bank provided reason for the dispute. One of `general`, `fraudulent`, `duplicate`, `subscription_canceled`, `product_unacceptable`, `product_not_received`, `unrecognized`, `credit_not_processed`, `incorrect_account_details`, `insufficient_funds`, `bank_cannot_process`, `debit_not_authorized`, `goods_services_returned_or_refused`, `goods_services_cancelled`, `transaction_amount_differs`, `retrieval`, `customer_initiated`, `payment_by_other_means`. |
 | charged_at | string | required | ISO 8601 timestamp - when the charge was made. |
 | disputed_at | string | required | ISO 8601 timestamp - when the charge was disputed. |
 | due_by | string | required | ISO 8601 timestamp - when dispute evidence needs to be disputed by. |
@@ -269,7 +269,7 @@ chargehound.disputes.create(
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
 | reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
 | account_id | string | optional | Set the account id for Connected accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
-| kind | string | optional | Type of dispute (if available). One of `chargeback`, `retrieval`, `pre_arbitration`. |
+| kind | string | optional | Type of dispute (if available). One of `chargeback`, `retrieval`, `pre_arbitration`, `arbitration`. |
 | submit | boolean | optional | Submit dispute evidence immediately after creation. |
 | queue | boolean | optional | Queue the dispute for submission on its due date. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force | boolean | optional | Skip the manual review filters or submit a dispute in manual review. (See [Manual review](#manual-review) for details.) |
