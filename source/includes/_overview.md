@@ -42,7 +42,7 @@ Chargehound chargehound = new Chargehound("test_123");
 
 > Make sure to replace `test_123` with your API key. `test_123` is a placeholder: requests that use it return `400` (`ExampleKeyError`), not `401`.
 
-You have two API keys, one for test and one for live data. Test keys are prefixed with `test_` and live keys are prefixed with `live_`. The prefix determines whether the request runs against test or live data.
+You have two API keys, one for test and one for live data. Test keys are prefixed with `test_` and live keys are prefixed with `live_`. The key you use determines whether the request runs against test or live data. A key that doesn't start with `test_` or `live_` is rejected with a `401`.
 
 Authentication to the API is performed via [HTTP Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication). Your API key serves as your username. You do not need to provide a password, so the full authorization string should have the form `{{key}}:`.
 
