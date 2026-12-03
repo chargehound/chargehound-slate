@@ -72,9 +72,11 @@ Chargehound uses conventional HTTP response codes to indicate success or failure
 | 201 - Created | The resource was successfully created. |
 | 202 - Accepted | The request was successfully processed but not completed. |
 | 400 - Bad Request | The request data was invalid or incomplete. |
-| 401 - Unauthorized | Invalid API key provided. |
-| 403 - Forbidden | Insecure connection. |
-| 404 - Not Found | Resource could note be found. |
+| 401 - Unauthorized | Authentication failed. Causes: no `Authorization` header, a scheme other than `Basic`, an API key that is not Base 64 encoded (or does not start with `test_` or `live_`), an invalid API key, or a suspended organization. |
+| 403 - Forbidden | Insecure connection (HTTPS is required), or the request IP address is not in your IP allowlist. |
+| 404 - Not Found | Resource could not be found. |
+| 405 - Method Not Allowed | The HTTP method is not supported for this endpoint. |
+| 429 - Too Many Requests | Too many requests were made to a rate limited endpoint. The error message says how many seconds to wait before retrying. |
 | 500 - Server Error | Something went wrong on Chargehound's end. |
 
 ### Error details
@@ -87,15 +89,17 @@ An API error has a few standard fields in the "error" JSON object. These fields 
 
 "type" is a structured error type string. This can help you programmatically handle some errors.
 
+Every API response, including errors, has a `Request-ID` header. Include this ID when you contact support about a request. Responses also include a `WWW-Authenticate: Basic realm=Chargehound` header.
+
 ### Error types
 
 | Type | Description |
 |--------|--------|
-| authentication | Invalid API key provided.  |
-| dispute_closed | Dispute won/lost and cannot be updated. |
+| authentication | Authentication failed (HTTP 401), the connection is insecure, or the IP address is not allowed (HTTP 403). |
+| dispute_closed | Dispute won/lost and cannot be updated. Returns HTTP 400. |
 | dispute_not_found | No dispute found for the given ID. |
-| dispute_overdue | Dispute overdue and cannot be submitted. |
-| dispute_submitted | Dispute already submitted and cannot be submitted again. |
+| dispute_overdue | Dispute overdue and cannot be submitted. Returns HTTP 400. |
+| dispute_submitted | Dispute already submitted and cannot be submitted again. Returns HTTP 400. |
 | dispute_uneditable | Dispute cannot be updated. |
 | invalid_correspondence | Invalid correspondence data. |
 | invalid_fields | Invalid fields data. |
