@@ -105,7 +105,7 @@ In order to automatically submit responses whenever you get a dispute, you will 
 
 ### Testing webhooks
 
-You can create a test mode [webhook](#webhooks) in the Chargehound dashboard on the webhooks & API tab of your team settings page [here](https://www.chargehound.com/dashboard/settings/api#webhook-urls). The webhook will only send notifications for disputes created in the Chargehound test mode. For testing locally, we recommend using a tool like [ultrahook](http://www.ultrahook.com/) to forward the webhooks to a development machine. Once you have tested, remember to configure a live mode webhook.
+You can create a test mode [webhook](#webhooks) in the Chargehound dashboard on the webhooks & API tab of your team settings page [here](https://www.chargehound.com/dashboard/settings/api#webhooks). The webhook will only send notifications for disputes created in the Chargehound test mode. For testing locally, we recommend using a tool like [ultrahook](http://www.ultrahook.com/) to forward the webhooks to a development machine. Once you have tested, remember to configure a live mode webhook.
 
 ## Using a job queue
 
@@ -597,7 +597,7 @@ curl https://api.sandbox.paypal.com/v2/checkout/orders \
 > 3) Using your Paypal facilitator API key, capture the payment.
 
 ```sh
-curl-X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
+curl -X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer {{your_paypal_access_key}}"
 ```

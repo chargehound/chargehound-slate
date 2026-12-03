@@ -251,10 +251,10 @@ chargehound.disputes.create(
 | due_by | string | required | ISO 8601 timestamp - when dispute evidence needs to be disputed by. |
 | currency | string | required | The currency code of the disputed charge. e.g. 'USD'. |
 | amount | integer | required | The amount of the disputed charge. Amounts are in cents (or other minor currency unit.) |
-| processor | string | optional | The payment processor for the charge. One of `braintree`, `vantiv`, `adyen`, `worldpay` or `stripe`. |
+| processor | string | optional | The payment processor for the charge. Only `stripe` is accepted. |
 | state | string | optional | The state of the dispute. One of `needs_response`, `warning_needs_response`. |
 | reversal_currency | string | optional | The currency code of the dispute balance withdrawal. e.g. 'USD'. |
-| fee | integer | optional | The amount of the dispute fee. Amounts are in cents (or other minor currency unit.) |
+| fee | integer | required | The amount of the dispute fee. Amounts are in cents (or other minor currency unit.) |
 | reversal_amount | integer | optional | The amount of the dispute balance withdrawal (without fee). Amounts are in cents (or other minor currency unit.) |
 | reversal_total | integer | optional | The total amount of the dispute balance withdrawal (with fee). Amounts are in cents (or other minor currency unit.) |
 | is_charge_refundable | boolean | optional | Is the disputed charge refundable. |
