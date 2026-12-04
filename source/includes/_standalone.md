@@ -267,7 +267,7 @@ chargehound.disputes.create(
 | products | array | optional | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence   | array   |  optional | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | account_id | string | optional | Set the account id for Connected accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | kind | string | optional | Type of dispute (if available). One of `chargeback`, `retrieval`, `pre_arbitration`. |
 | submit | boolean | optional | Submit dispute evidence immediately after creation. |

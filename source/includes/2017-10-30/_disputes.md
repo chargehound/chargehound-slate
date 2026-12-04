@@ -223,7 +223,7 @@ The dispute will be in the `submitted` state if the submit was successful.
 | products       | array      | optional   | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
 | account_id     | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | queue          | boolean    | optional   | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
@@ -714,7 +714,7 @@ You can update the template and the fields on a dispute.
 | products       | array      | optional   | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
 | account_id     | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | submit         | boolean    | optional   | Submit dispute evidence immediately after update. If the submit fails, updated fields will still be saved. |
