@@ -225,6 +225,7 @@ The dispute will be in the `submitted` state if the submit was successful.
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
 | reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
+| chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | account_id     | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | queue          | boolean    | optional   | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force          | boolean    | optional   | Submit a dispute in manual review (see [Manual review](#manual-review) for details) or submit an accepted dispute (see [Accepting a dispute](#accepting-a-dispute) for details.) |
@@ -716,6 +717,7 @@ You can update the template and the fields on a dispute.
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
 | reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
+| chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | account_id     | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | submit         | boolean    | optional   | Submit dispute evidence immediately after update. If the submit fails, updated fields will still be saved. |
 | queue          | boolean    | optional   | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
