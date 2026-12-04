@@ -20,7 +20,7 @@ A dispute object is:
 | submitted_count      | integer    | Number of times the dispute evidence has been submitted.                                    |
 | template             | string     | Id of the template attached to the dispute.                                                 |
 | fields               | dictionary | Evidence fields attached to the dispute.                                                    |
-| missing_fields       | dictionary | Any fields required by the template that have not yet been provided.                        |
+| missing_fields       | dictionary | Fields from the template that have not yet been provided. Required fields have `"required": true` and must be provided before the dispute can be submitted. Optional fields have `"required": false` and do not prevent submission, but if a template uses an optional field as if it were required and no value is provided, the request returns a 400 error. |
 | products             | array      | A list of products in the disputed order. (See [Product data](#product-data) for details.) |
 | correspondence       | array      | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | charge               | string     | Id of the disputed charge. This id is set by the payment processor of the dispute. |
