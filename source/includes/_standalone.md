@@ -251,10 +251,10 @@ chargehound.disputes.create(
 | due_by | string | required | ISO 8601 timestamp - when dispute evidence needs to be disputed by. |
 | currency | string | required | The currency code of the disputed charge. e.g. 'USD'. |
 | amount | integer | required | The amount of the disputed charge. Amounts are in cents (or other minor currency unit.) |
-| processor | string | optional | The payment processor for the charge. One of `braintree`, `vantiv`, `adyen`, `worldpay` or `stripe`. |
+| processor | string | optional | The payment processor for the charge. Only `stripe` is accepted. |
 | state | string | optional | The state of the dispute. One of `needs_response`, `warning_needs_response`. |
 | reversal_currency | string | optional | The currency code of the dispute balance withdrawal. e.g. 'USD'. |
-| fee | integer | optional | The amount of the dispute fee. Amounts are in cents (or other minor currency unit.) |
+| fee | integer | required | The amount of the dispute fee. Amounts are in cents (or other minor currency unit.) |
 | reversal_amount | integer | optional | The amount of the dispute balance withdrawal (without fee). Amounts are in cents (or other minor currency unit.) |
 | reversal_total | integer | optional | The total amount of the dispute balance withdrawal (with fee). Amounts are in cents (or other minor currency unit.) |
 | is_charge_refundable | boolean | optional | Is the disputed charge refundable. |
@@ -267,7 +267,7 @@ chargehound.disputes.create(
 | products | array | optional | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence   | array   |  optional | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
 | account_id | string | optional | Set the account id for Connected accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | kind | string | optional | Type of dispute (if available). One of `chargeback`, `retrieval`, `pre_arbitration`. |
 | submit | boolean | optional | Submit dispute evidence immediately after creation. |
