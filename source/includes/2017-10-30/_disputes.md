@@ -20,7 +20,7 @@ A dispute object is:
 | submitted_count      | integer    | Number of times the dispute evidence has been submitted.                                                |
 | template             | string     | Id of the template attached to the dispute.                                                             |
 | fields               | dictionary | Evidence fields attached to the dispute.                                                                |
-| missing_fields       | dictionary | Any fields required by the template that have not yet been provided.                                    |
+| missing_fields       | dictionary | Fields used by the template that have not yet been provided. Each entry has a `required` flag. Only missing required fields block submission.                                    |
 | products             | array      | A list of products in the disputed order. (See [Product data](#product-data) for details.)              |
 | correspondence       | array      | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | charge               | string     | Id of the disputed charge. This id is set by the payment processor of the dispute.                      |
@@ -232,7 +232,7 @@ The dispute will be in the `submitted` state if the submit was successful.
 
 | Error code           | Description                                                          |
 | ---------------------|----------------------------------------------------------------------|
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ## Creating a dispute
 
@@ -707,7 +707,7 @@ You can update the template and the fields on a dispute.
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ## Queuing for submission
 
