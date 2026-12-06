@@ -221,15 +221,27 @@ static boolean verify(String secret, String timestamp, byte[] rawBody, String si
     "total": 25035,
     "product_name": "Wireless Headphones",
     "device_id": "DAX9090989",
-    "device_fingerprint": "a48d...",
+    "device_fingerprint": "a48d3f9c71b2e5d08c46",
     "device_type": "iOS",
     "ip_address": "203.0.113.10",
-    "shipping_address": "123 Main St, Austin, TX, US",
+    "shipping_address": {
+      "line1": "123 Main St",
+      "city": "Austin",
+      "countrySubdivision": "TX",
+      "postalCode": "78701",
+      "country": "US"
+    },
     "geo_latitude": "46.4992699",
     "geo_longitude": "-81.0005857",
     "email": "customer@example.com",
     "user_id": "testuser123",
-    "billing_address": "123 Main St, Austin, TX, US",
+    "billing_address": {
+      "line1": "123 Main St",
+      "city": "Austin",
+      "countrySubdivision": "TX",
+      "postalCode": "78701",
+      "country": "US"
+    },
     "phone": "+1-234-567-8901",
     "device_name": "Mark's iPhone",
     "tax": 1500,
@@ -254,7 +266,13 @@ static boolean verify(String secret, String timestamp, byte[] rawBody, String si
       "device_id": "DAX9090989",
       "ip_address": "198.51.100.7",
       "user_id": "testuser123",
-      "shipping_address": "123 Main St, Austin, TX, US",
+      "shipping_address": {
+        "line1": "123 Main St",
+        "city": "Austin",
+        "countrySubdivision": "TX",
+        "postalCode": "78701",
+        "country": "US"
+      },
       "email": "customer@example.com"
     }
   ]
@@ -317,7 +335,50 @@ Also echo the identifiers used for matching: `amount`, `charged_at`, `card_last_
 | Delivery or location | `shipping_address`, `geo_latitude` with `geo_longitude` |
 | Additional identity | `email`, `user_id`, `billing_address` |
 
+Send only values that are valid. A field that is missing, empty or outside its [limit](#field-formats-and-limits) counts as absent, so keep at least one valid field in each category.
+
 **Optional, strengthens the case:** `phone`, `device_name`, `tax`, `shipping_amount`, `unit_price`, `quantity`, `txn_type` and any other order or customer detail you have.
+
+### Addresses
+
+`shipping_address` and `billing_address` are objects, not strings. Every key is optional, so send what you have.
+
+| Key | Max length | Description |
+| --- | ---------- | ----------- |
+| line1 | 100 | Street address. |
+| line2 | 100 | Apartment, suite or unit. |
+| line3 | 100 | Additional address line. |
+| city | 100 | City. |
+| countrySubdivision | 80 | State, province or region. |
+| postalCode | 10 | Postal or ZIP code. |
+| country | 80 | Country. |
+
+Unknown keys and blank values are ignored. A `postalCode` longer than 10 characters is dropped, not shortened. A string in place of an object is ignored.
+
+### Field formats and limits
+
+Mastercard enforces a length limit on each field. For an optional field, **omit it** when the value is outside its limit or you have nothing valid to send. Do not send blank strings, `null` or truncated values, because a cut-off value is wrong data. Chargehound drops an optional field that is outside its limit.
+
+A required field outside its limit cannot be repaired, so Chargehound answers Mastercard with `TRANSACTION_NOT_FOUND` for that lookup. Check these before you return a match.
+
+| Field | Limit | Required |
+| ----- | ----- | -------- |
+| id | 1 to 50 characters | Yes |
+| order_date | ISO 8601 UTC with seconds, 20 characters, for example `2020-06-18T17:11:05Z` | Yes |
+| subtotal, total | up to 12 characters, minor units | Yes |
+| currency | 3 characters | Yes |
+| product_name | 1 to 100 characters | Yes |
+| item_description | up to 1000 characters | No |
+| unit_price | up to 12 characters, minor units | No |
+| tax | up to 12 characters, minor units | No |
+| email | up to 200 characters | No |
+| phone | 3 to 30 characters | No |
+| user_id | up to 65 characters | No |
+| device_id | up to 40 characters | No |
+| device_fingerprint | 20 to 200 characters | No |
+| device_name | up to 20 characters | No |
+| ip_address | up to 45 characters | No |
+| geo_latitude, geo_longitude | up to 30 characters each | No |
 
 ## Example endpoint
 
