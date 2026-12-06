@@ -707,7 +707,7 @@ Be prepared to wait after creating the dispute in Paypal. Unfortunately, Chargeh
 
 ## Testing with Checkout
 
-> 1) Create a payment with a [dispute trigger](https://docs.checkout.com/testing/disputes-testing).
+> 1) Create a payment with a [dispute trigger](https://www.checkout.com/docs/testing/disputes-testing).
 
 > 2) Once the dispute is created in Checkout, you will see it mirrored in Chargehound.
 
@@ -803,7 +803,7 @@ Chargehound chargehound = new Chargehound("{{your_chargehound_test_key}}");
 chargehound.disputes.submit("{{dispute_from_step_1}}");
 ```
 
-Because Chargehound creates live mode disputes with [webhooks](https://docs.checkout.com/reporting-and-insights/webhooks) from Checkout, testing end to end requires creating a dispute in Checkout. You can do this by creating a charge with a [test card that simulates a dispute](https://docs.checkout.com/testing/disputes-testing). If you have a test environment, you can create a charge there to simulate a dispute end to end in your system. You can also create a charge with the Checkout API or from the Checkout dashboard.
+Because Chargehound creates live mode disputes with [webhooks](https://www.checkout.com/docs/developer-resources/webhooks) from Checkout, testing end to end requires creating a dispute in Checkout. You can do this by creating a charge with a [test card that simulates a dispute](https://www.checkout.com/docs/testing/disputes-testing). If you have a test environment, you can create a charge there to simulate a dispute end to end in your system. You can also create a charge with the Checkout API or from the Checkout dashboard.
 
 ## Responding to your backlog
 
