@@ -20,7 +20,7 @@ A dispute object is:
 | submitted_count      | integer    | Number of times the dispute evidence has been submitted.                                    |
 | template             | string     | Id of the template attached to the dispute.                                                 |
 | fields               | dictionary | Evidence fields attached to the dispute.                                                    |
-| missing_fields       | dictionary | Any fields required by the template that have not yet been provided.                        |
+| missing_fields       | dictionary | Fields used by the template that have not yet been provided. Each entry has a `required` flag. Only missing required fields block submission.                        |
 | products             | array      | A list of products in the disputed order. (See [Product data](#product-data) for details.) |
 | correspondence       | array      | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | charge               | string     | Id of the disputed charge. This id is set by the payment processor of the dispute. |
@@ -236,7 +236,7 @@ The dispute will be in the `submitted` state if the submit was successful.
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ## Creating a dispute
 
@@ -714,7 +714,7 @@ You can update the template and the fields on a dispute.
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ## Queuing for submission
 
@@ -1248,7 +1248,7 @@ chargehound.disputes.update("dp_123",
 
 Showing a history of valid transactions with a customer can serve as evidence that their disputed transaction was also a valid transaction. Typically, Chargehound can automatically fetch past payments from your payment processor. <b>Generally, you do not need to set past payment information yourself.</b> 
 
-The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 10 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
+The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 500 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
 
 > Example usage:
 
