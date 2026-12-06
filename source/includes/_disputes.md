@@ -1247,7 +1247,7 @@ chargehound.disputes.update("dp_123",
 
 Showing a history of valid transactions with a customer can serve as evidence that their disputed transaction was also a valid transaction. If you are unable to include past payment details, Chargehound may be able to automatically fetch past payments from your payment processor.</b> 
 
-The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 10 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
+The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 500 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
 
 > Example usage:
 
@@ -1461,6 +1461,8 @@ chargehound.disputes.update("dp_123",
 | user_id          | string | optional | The user login or email address of the buyer                            |
 | ip_address       | string | optional | The IP Address of the buyer device                                      |
 | shipping_address | string | optional | The shipping address of the transaction                                 |
+| card_last_four   | string | optional | The last four digits of the card used for the transaction               |
+| succeeded        | boolean | optional | Whether the transaction succeeded                                       |
 ## Manual review
 
 > Example usage:

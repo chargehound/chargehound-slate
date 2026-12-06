@@ -597,7 +597,7 @@ curl https://api.sandbox.paypal.com/v2/checkout/orders \
 > 3) Using your Paypal facilitator API key, capture the payment.
 
 ```sh
-curl-X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
+curl -X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer {{your_paypal_access_key}}"
 ```
