@@ -76,6 +76,12 @@ chargehound.setApiVersion("YYYY-MM-DD");
 
 ## Changelog
 
+### Version 2026-02-03
+
+In this version of the API, the `dispute.ce3_ineligible` webhook was introduced for Visa Compelling Evidence 3.0.
+
+Webhook URLs set to an older version do not receive this event. Beginning with this release, a webhook URL that has the event enabled is notified when a dispute cannot be contested with Visa Compelling Evidence 3.0. The payload includes a `ce3_ineligibility_reasons` list that explains why. See the Stripe Visa Compelling Evidence 3.0 section of the disputes documentation and the `dispute.ce3_ineligible` webhook.
+
 ### Version 2025-05-15
 
 In this version of the API, the status field has been introduced to the webhook payload for the `dispute.closed` event.
@@ -117,7 +123,8 @@ In this API version, we’ve cleaned up some attribute names in order to make th
 
 Documentation is available for all releases:
 
-* [2025-05-15 (Latest)](../2025-05-15/)
+* [2026-02-03 (Latest)](../2026-02-03/)
+* [2025-05-15](../2025-05-15/)
 * [2021-09-15](../2021-09-15/)
 * [2020-02-28](../2020-02-28/)
 * [2017-10-30](../2017-10-30/)
