@@ -343,17 +343,17 @@ Send only values that are valid. A field that is missing, empty or outside its [
 
 `shipping_address` and `billing_address` are objects, not strings. Every key is optional, so send what you have.
 
-| Key | Max length | Description |
-| --- | ---------- | ----------- |
-| line1 | 100 | Street address. |
-| line2 | 100 | Apartment, suite or unit. |
-| line3 | 100 | Additional address line. |
-| city | 100 | City. |
-| countrySubdivision | 80 | State, province or region. |
-| postalCode | 10 | Postal or ZIP code. |
-| country | 80 | Country. |
+| Key | Type | Max length | Description |
+| --- | ---- | ---------- | ----------- |
+| line1 | string | 100 | Street address. |
+| line2 | string | 100 | Apartment, suite or unit. |
+| line3 | string | 100 | Additional address line. |
+| city | string | 100 | City. |
+| countrySubdivision | string | 80 | State, province or region. |
+| postalCode | string | 10 | Postal or ZIP code. |
+| country | string | 80 | Country. |
 
-Unknown keys and blank values are ignored. A `postalCode` longer than 10 characters is dropped, not shortened. A string in place of an object is ignored.
+All address values must be strings. For example, send `postalCode` as `"02134"`, not a number. Unknown keys, blank values and non-string values are ignored. A `postalCode` longer than 10 characters is dropped, not shortened. A string in place of an object is ignored.
 
 ### Field formats and limits
 
