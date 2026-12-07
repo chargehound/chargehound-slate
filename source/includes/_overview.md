@@ -144,20 +144,21 @@ from chargehound.error import (
 
 try:
   # Use the Chargehound library to make a request
-except ChargehoundBadRequestError, e:
+  pass
+except ChargehoundBadRequestError as e:
   # Invalid parameters were supplied in the request
 
-  print 'Status is: %s' % e.status
-  print 'Message is: %s' % e.message
+  print('Status is: %s' % e.status)
+  print('Message is: %s' % e.message)
 
   pass
-except ChargehoundAuthenticationError, e:
+except ChargehoundAuthenticationError as e:
   # Incorrect or missing API key
   pass
-except ChargehoundError, e:
+except ChargehoundError as e:
   # Generic Chargehound error (404, 500, etc.)
   pass
-except Exception, e:
+except Exception as e:
   # Handle any other types of unexpected errors
   pass
 ```

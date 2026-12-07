@@ -860,6 +860,7 @@ def respond_to_backlog(starting_after_id=None):
 
   for dispute in res['data']:
     # Submit the dispute.
+    pass
 
   if res['has_more']:
     # Recurse to address all of the open disputes.

@@ -98,9 +98,9 @@ chargehound.Disputes.create(
   customer = 'cus_123',
   processor = 'stripe',
   reason = 'unrecognized',
-  charged_at = '2016-10-01T22 =20 =53',
-  disputed_at = '2016-10-01T22 =20 =53',
-  due_by = '2016-12-01T22 =20 =53',
+  charged_at = '2016-10-01T22:20:53',
+  disputed_at = '2016-10-01T22:20:53',
+  due_by = '2016-12-01T22:20:53',
   currency = 'usd',
   amount = 500,
   reversal_currency = 'usd',
@@ -371,7 +371,7 @@ chargehound.disputes.response("dp_123");
   "object": "response",
   "livemode": true,
   "dispute": "dp_123",
-  "external_identifier": "ch_123",
+  "charge": "ch_123",
   "account_id": null,
   "evidence": {
     "customer_name": "Susie Chargeback"
