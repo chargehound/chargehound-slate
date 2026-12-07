@@ -1461,6 +1461,63 @@ chargehound.disputes.update("dp_123",
 | user_id          | string | optional | The user login or email address of the buyer                            |
 | ip_address       | string | optional | The IP Address of the buyer device                                      |
 | shipping_address | string | optional | The shipping address of the transaction                                 |
+
+## Stripe Visa Compelling Evidence 3.0
+
+For Stripe disputes with the reason `fraudulent` on Visa cards (Visa reason code 10.4), Chargehound can contest the dispute with Visa Compelling Evidence 3.0 (CE 3.0) instead of a standard evidence document. CE 3.0 submits structured evidence that links the disputed transaction to earlier, undisputed transactions by the same customer. If the evidence is accepted, liability for the fraud dispute can shift from you to the issuer.
+
+Visa CE 3.0 for Stripe is enabled per Stripe account. Contact Chargehound to have it turned on, then enable *Visa Compelling Evidence* in the [workflow settings](https://www.chargehound.com/dashboard/settings/workflow) of your dashboard and add at least one rule describing which disputes should be contested this way. Disputes that do not match a rule are submitted as usual.
+
+### Eligibility
+
+Stripe decides whether each dispute is eligible and reports one of three outcomes:
+
+| Outcome | What Chargehound does |
+|---------|-----------------------|
+| Qualified | Submits the CE 3.0 evidence as the final response. The dispute moves to `under_review`. |
+| Requires action | Saves the CE 3.0 evidence as a draft and returns the dispute to `needs_response` so that you can add the missing information. Chargehound submits again once Stripe reports the dispute as qualified. |
+| Not qualified | Submits a standard evidence document. |
+
+Stripe reports eligibility some time after the dispute is created, and there is no guaranteed delivery time.
+
+### Required evidence
+
+Visa requires at least 2 prior transactions that show the disputed transaction was made by the same customer. Each prior transaction must be:
+
+* A paid transaction with an amount greater than zero that has never been disputed.
+* Made with a card that has the same last four digits as the disputed transaction.
+* Made between 120 and 365 days before the disputed transaction.
+
+The disputed transaction and the prior transactions must also share matching identifying information. The primary identifiers are the IP address, the device ID and the device fingerprint. The secondary identifiers are the shipping address, the customer email and the customer account ID. The evidence is valid when it contains either:
+
+* Two or more matching primary identifiers, one of which is the IP address.
+* At least one matching primary identifier and at least one matching secondary identifier.
+
+A device ID and a device fingerprint alone are not enough. Stripe also requires a device fingerprint of at least 20 characters and a device ID of at least 15 characters.
+
+Send these values in the [fields](#submitting-a-dispute) of the dispute, using `customer_purchase_ip`, `customer_device_id`, `customer_device_fingerprint`, `customer_email`, `customer_account_id` and `shipping_address`. The shorter names `ip_address`, `device_id`, `device_fingerprint`, `email` and `user_id` are also accepted.
+
+Chargehound collects the prior transactions for you. It uses the transactions Stripe provides first, then the [past payments](#past-payments) you sent, and then searches your Stripe charges in the 120 to 365 day window. The past payments you send are never overwritten.
+
+### What happens when you submit
+
+> Example response while waiting for Stripe:
+
+```json
+{
+  "id": "dp_123",
+  "state": "compiling_evidence"
+}
+```
+
+When you [submit](#submitting-a-dispute) a Visa dispute that may be eligible through the API before Stripe has reported eligibility, the request succeeds and the dispute is held in the `compiling_evidence` state. Chargehound submits it automatically once Stripe responds.
+
+If Stripe has not responded about 4 days before the response is due, Chargehound submits a standard evidence document so that the deadline is not missed. The same applies to disputes that are still waiting for you to supply information. If your organization is set up to contest Visa disputes with CE 3.0 only, nothing is submitted in these cases and the dispute is left for you to handle.
+
+Submitting from the dashboard sends the response immediately and does not wait for Stripe to report eligibility.
+
+Disputes that were contested with CE 3.0 show a *Visa CE 3.0* label in the dashboard. If a dispute cannot be contested with CE 3.0, Chargehound sends the `dispute.ce3_ineligible` webhook with the reasons to webhook URLs set to API version 2026-02-03 or later. See the webhooks section of the 2026-02-03 documentation.
+
 ## Manual review
 
 > Example usage:
