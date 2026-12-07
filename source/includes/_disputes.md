@@ -1625,11 +1625,11 @@ chargehound.disputes.submit("dp_123",
 );
 ```
 
-If Chargehound does not have access to the Braintree disputes API, you'll need to create a Braintree user with disputes access and add their credentials to your Chargehound account. Login to Braintree and create a Braintree user [here](https://developer.paypal.com/braintree/articles/control-panel/users-roles/managing-users-roles) with role permissions that include "View, manage and contest disputes". Add the credentials for that user on your settings page [here](/dashboard/settings/processors).
+New Braintree connections use OAuth, which gives Chargehound access to the Braintree disputes API. If your Braintree account was connected before the disputes API was available, Chargehound may not have access to it. You can reconnect your Braintree account from the settings page [here](/dashboard/settings/processors) to grant access. This makes your integration easier.
 
-You will also need to attach the Braintree transaction id using the `charge` parameter when updating or submitting disputes using the Chargehound API.
+If you are still on a legacy connection without disputes API access, Chargehound submits disputes using the login of a Braintree user with disputes access. Login to Braintree and create a Braintree user [here](https://developer.paypal.com/braintree/articles/control-panel/users-roles/managing-users-roles) with role permissions that include "View, manage and contest disputes". Add the credentials for that user on your settings page [here](/dashboard/settings/processors).
 
-You can always reconnect your Braintree account from the settings page [here](/dashboard/settings/processors) to grant Chargehound access to the disputes API, this will make your integration easier.
+You will also need to attach the Braintree transaction id using the `charge` parameter when updating or submitting disputes using the Chargehound API. This is only needed when Chargehound does not have access to the disputes API.
 
 ## Stripe charging directly
 
