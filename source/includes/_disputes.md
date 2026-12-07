@@ -237,7 +237,7 @@ Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1
 
 | Error code           | Description                                                          |
 | ---------------------|----------------------------------------------------------------------|
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ### Response file size limits
 
@@ -729,7 +729,7 @@ Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
 
 ## Queuing for submission
 
