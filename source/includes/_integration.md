@@ -126,7 +126,7 @@ curl https://api.stripe.com/v1/tokens \
   -u {{your_stripe_test_key}}: \
   -d card[number]=4000000000000259 \
   -d card[exp_month]=12 \
-  -d card[exp_year]=2020 \
+  -d card[exp_year]=2030 \
   -d card[cvc]=123
 ```
 
@@ -139,7 +139,7 @@ stripe.tokens.create({
   card: {
     number: '4000000000000259',
     exp_month: 12,
-    exp_year: 2020,
+    exp_year: 2030,
     cvc: '123'
   }
 }, function (err, token) {
@@ -155,7 +155,7 @@ stripe.Token.create(
   card={
     "number": "4000000000000259",
     "exp_month": 12,
-    "exp_year": 2020,
+    "exp_year": 2030,
     "cvc": "123"
   },
 )
@@ -169,7 +169,7 @@ Stripe::Token.create(
   :card => {
     :number => '4000000000000259',
     :exp_month => 4,
-    :exp_year => 2020,
+    :exp_year => 2030,
     :cvc => '314'
   },
 )
@@ -182,7 +182,7 @@ t, err := token.New(&stripe.TokenParams{
   Card: &stripe.CardParams{
         Number: "4000000000000259",
         Month:  "12",
-        Year:   "2020",
+        Year:   "2030",
         CVC:    "123",
     },
 })
@@ -195,7 +195,7 @@ Map<String, Object> tokenParams = new HashMap<String, Object>();
 Map<String, Object> cardParams = new HashMap<String, Object>();
 cardParams.put("number", "4000000000000259");
 cardParams.put("exp_month", 12);
-cardParams.put("exp_year", 2020);
+cardParams.put("exp_year", 2030);
 cardParams.put("cvc", "123");
 tokenParams.put("card", cardParams);
 
@@ -269,7 +269,7 @@ Customer.create(customerParams);
 ```sh
 curl https://api.stripe.com/v1/charges \
   -u {{your_stripe_test_key}}: \
-  -d amount=701 \
+  -d amount=400 \
   -d currency=usd \
   -d customer={{customer_from_step_2}} \
   -d description="Triggering a dispute"
@@ -283,7 +283,7 @@ var stripe = require('stripe')(
 stripe.charges.create({
   amount: 400,
   currency: 'usd',
-  source: '{{customer_from_step_2}}', // obtained with Stripe.js
+  customer: '{{customer_from_step_2}}',
   description: 'Charge for test@example.com'
 }, function (err, charge) {
   // ...
@@ -307,7 +307,7 @@ require 'stripe'
 Stripe.api_key = '{{your_stripe_test_key}}'
 
 Stripe::Charge.create(
-  :amount => 701,
+  :amount => 400,
   :currency => 'usd',
   :customer => '{{customer_from_step_2}}',
   :description => 'Triggering a dispute'
@@ -322,7 +322,7 @@ chargeParams := &stripe.ChargeParams{
   Currency: "usd",
   Desc: "Triggering a dispute",
 }
-chargeParams.SetSource("{{customer_from_step_2}}")
+chargeParams.Customer = "{{customer_from_step_2}}"
 ch, err := charge.New(chargeParams)
 ```
 
@@ -333,7 +333,7 @@ Map<String, Object> chargeParams = new HashMap<String, Object>();
 chargeParams.put("amount", 400);
 chargeParams.put("currency", "usd");
 chargeParams.put("description", "Triggering a dispute");
-chargeParams.put("source", "{{customer_from_step_2}}");
+chargeParams.put("customer", "{{customer_from_step_2}}");
 
 Charge.create(chargeParams);
 ```
