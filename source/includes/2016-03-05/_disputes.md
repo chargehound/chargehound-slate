@@ -236,11 +236,31 @@ The dispute will be in the `submitted` state if the submit was successful.
 
 Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1`, `false`, `no`, `n` or `0`. Any other value returns a 400 error.
 
+### Response status codes
+
+| Status | Description |
+| ------ | ----------- |
+| 201 Created | The dispute was submitted. If the dispute is held in the `compiling_evidence` state instead of being sent to the payment processor, the evidence is saved and the response is still 201. The dispute stays in `compiling_evidence`. |
+| 202 Accepted | The request was processed but the dispute was not submitted. This happens when the dispute was queued for submission (the dispute is in the `queued` state), when the dispute needs manual review and `force` was not set, or, for API version 2020-02-28 and later, when the dispute is in the `accepted` state and `force` was not set. |
+
+Set `force` to `true` to submit a dispute that is held for manual review or in the `accepted` state. A dispute that has already been submitted once can be submitted again without `force`.
+
+### Editable states
+
+A dispute can only be updated or submitted while it is in the `needs_response`, `warning_needs_response`, `compiling_evidence`, `queued` or `accepted` state. Otherwise the request returns a 400 error with one of these types:
+
+| Error type | When |
+| ---------- | ---- |
+| `dispute_closed` | The dispute is `won` or `lost`. |
+| `dispute_overdue` | The dispute is past its due date. Disputes from Stripe, Vantiv, Worldpay Portal and PayPal can still be updated and submitted after the due date. |
+| `dispute_submitted` | The response was already submitted and is with the payment processor. |
+
 ### Possible errors
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
 | 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
+| 400 Bad Request      | The dispute can no longer be edited (`dispute_closed`, `dispute_overdue` or `dispute_submitted`). See [Editable states](#editable-states). |
 
 ### Response file size limits
 
@@ -735,12 +755,15 @@ Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
 | 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
+| 400 Bad Request      | The dispute can no longer be edited (`dispute_closed`, `dispute_overdue` or `dispute_submitted`). See [Editable states](#editable-states). |
 
 ## Queuing for submission
 
 Queuing a dispute for submission allows you to stage evidence that will be automatically submitted at a later time. Typically a payment processor only allows a dispute response to be submitted once, making it impossible to edit the response. Queuing a dispute for submission allows you to make changes to the dispute's response while being confident that the dispute will be submitted on time. 
 
 You can queue a dispute by setting the `queue` parameter to `true` when making a request to [submit](#submitting-a-dispute) or [create](#creating-a-dispute-via-api) a dispute. The dispute will be in the `queued` state if the request was successful.
+
+The request returns a 202 status. The response is generated when the dispute is queued. Later updates to the dispute are saved but are not included in the queued response; submit the dispute again to change it. If the dispute is already past due, it is submitted immediately instead of being queued.
 
 ## Accepting a dispute
 
