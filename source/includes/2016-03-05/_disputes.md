@@ -222,11 +222,10 @@ The dispute will be in the `submitted` state if the submit was successful.
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
 | reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
-| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
+| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree disputes](#braintree-disputes) for details.) |
 | chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | queue | boolean | optional | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force | boolean | optional | Skip the manual review filters or submit a dispute in manual review. (See [Manual review](#manual-review) for details.) |
-| charge | string | optional | You will need to send the transaction id if the payment processor is Braintree. (See [Braintree disputes](#braintree-disputes) for details.) |
 | account    | string     | optional   | Id of the connected account for this dispute (if multiple accounts are connected). View your connected accounts in the Chargehound dashboard settings page [here](/dashboard/settings/processors). |
 | customer_name  | string     | optional   | Update the customer name. Will also update the customer name in the evidence fields. (Deprecated, set the "customer_name" attribute in the fields object). |
 | customer_email | string     | optional   | Update the customer email. Will also update the customer email in the evidence fields. Must be a valid email address. (Deprecated, set the "customer_name" attribute in the fields object). |
@@ -243,7 +242,7 @@ Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1
 | 201 Created | The dispute was submitted. If the dispute is held in the `compiling_evidence` state instead of being sent to the payment processor, the evidence is saved and the response is still 201. The dispute stays in `compiling_evidence`. |
 | 202 Accepted | The request was processed but the dispute was not submitted. This happens when the dispute was queued for submission (the dispute is in the `queued` state), when the dispute needs manual review and `force` was not set, or, for API version 2020-02-28 and later, when the dispute is in the `accepted` state and `force` was not set. |
 
-Set `force` to `true` to submit a dispute that is held for manual review or in the `accepted` state. A dispute that has already been submitted once can be submitted again without `force`.
+Set `force` to `true` to submit a dispute that is held for manual review. A dispute that has already been submitted once can be submitted again without `force`.
 
 ### Editable states
 
@@ -733,10 +732,9 @@ You can update the template and the fields on a dispute.
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
 | reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
-| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree read only](#braintree-read-only) for details.) |
+| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree disputes](#braintree-disputes) for details.) |
 | chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | account_id | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
-| charge | string     | optional   | You will need to send the transaction id if the payment processor is Braintree. (See [Braintree disputes](#braintree-disputes) for details.) |
 | submit | boolean | optional | Submit dispute evidence immediately after update. If the submit fails, updated fields will still be saved. |
 | queue | boolean | optional | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force | boolean | optional | Skip the manual review filters or submit a dispute in manual review. (See [Manual review](#manual-review) for details.) |

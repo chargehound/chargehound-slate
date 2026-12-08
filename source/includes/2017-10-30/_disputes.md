@@ -42,8 +42,8 @@ A dispute object is:
 | account_id           | string     | The account id for accounts that are charged directly through Stripe (if any). (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | created              | string     | ISO 8601 timestamp - when the dispute was created in Chargehound.                                       |
 | updated              | string     | ISO 8601 timestamp - when the dispute was last updated in Chargehound.                                  |
-| source               | string     | The source of the dispute. One of `mock`, `api`, `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `chase`, `klarna`, `dlocal` or `stripe` |
-| processor            | string     | The payment processor of the dispute. One of `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `chase`, `klarna`, `dlocal` or `stripe`     |
+| source               | string     | The source of the dispute. One of `mock`, `api`, `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `checkout`, `chase`, `klarna`, `dlocal` or `stripe` |
+| processor            | string     | The payment processor of the dispute. One of `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `checkout`, `chase`, `klarna`, `dlocal` or `stripe`     |
 | kind                 | string     | The kind of the dispute. One of `chargeback`, `pre_arbitration`, `retrieval` or `arbitration`                          |
 | account              | string     | The Id of the connected account for this dispute.                                                       |
 | reference_url        | string     | Custom URL with dispute information, such as the dispute or charge in your company dashboard.           |
@@ -240,7 +240,7 @@ Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1
 | 201 Created | The dispute was submitted. If the dispute is held in the `compiling_evidence` state instead of being sent to the payment processor, the evidence is saved and the response is still 201. The dispute stays in `compiling_evidence`. |
 | 202 Accepted | The request was processed but the dispute was not submitted. This happens when the dispute was queued for submission (the dispute is in the `queued` state), when the dispute needs manual review and `force` was not set, or, for API version 2020-02-28 and later, when the dispute is in the `accepted` state and `force` was not set. |
 
-Set `force` to `true` to submit a dispute that is held for manual review or in the `accepted` state. A dispute that has already been submitted once can be submitted again without `force`.
+Set `force` to `true` to submit a dispute that is held for manual review. A dispute that has already been submitted once can be submitted again without `force`.
 
 ### Editable states
 
