@@ -604,7 +604,7 @@ curl -X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_s
 
 > 4) As the Paypal buyer account, find the transaction in your [activity](https://www.sandbox.paypal.com/myaccount/transactions). Click "Report a problem". Click "I want to report unauthorized activity". Fill out any details, it's not important what they are. You can skip the change password step. You can view the resulting dispute in the [resolution center](https://www.sandbox.paypal.com/disputes/).
 
-> 5) You can fetch the dispute in Chargehound using the Paypal ID. Remember, it takes on average 3-5 hours for the dispute to appear in Chargehound.
+> 5) You can fetch the dispute in Chargehound using the Paypal ID. Most Paypal disputes appear in Chargehound within 6 hours, but some take a day or longer. If you get a 404, wait and try again.
 
 ```sh
 curl https://api.chargehound.com/v1/disputes/{{dispute_from_step_4}} \
@@ -703,7 +703,7 @@ If you have a Paypal sandbox, you can test your integration using Chargehound's 
 
 Testing end to end requires creating a dispute in Paypal. You can do this by creating a transaction from a sandbox PayPal [buyer account](https://developer.paypal.com/tools/sandbox/accounts/#create-a-personal-sandbox-account) and disputing the transaction. Be sure to follow the steps given here exactly. It is important that you choose the correct reason for filing a dispute. You want to create a Chargeback in Paypal. Some dispute reasons will create Paypal Inquiries rather than Chargebacks. 
 
-Be prepared to wait after creating the dispute in Paypal. Unfortunately, Chargehound cannot sync Paypal disputes in real time. Transaction data is not immediately available to us in the Paypal API we use. After a dispute is created in Paypal, you will have to wait between 3-5 hours before it is available in Chargehound. When testing with Paypal's sandbox, it can take even longer.
+Be prepared to wait after creating the dispute in Paypal. Unfortunately, Chargehound cannot sync Paypal disputes in real time. Transaction data is not immediately available to us in the Paypal API we use. After a dispute is created in Paypal, it will not be available in Chargehound right away. Most disputes appear within 6 hours, but some take a day or longer. If the dispute is not there yet, wait and try again. When testing with Paypal's sandbox, it can take even longer.
 
 ## Testing with Checkout
 
