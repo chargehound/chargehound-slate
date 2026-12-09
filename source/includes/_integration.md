@@ -119,88 +119,7 @@ You can create a dispute from the Chargehound dashboard when in test mode by cli
 
 ## Testing with Stripe
 
-> 1) Create a token for a card with the dispute trigger code.
-
-```sh
-curl https://api.stripe.com/v1/tokens \
-  -u {{your_stripe_test_key}}: \
-  -d card[number]=4000000000000259 \
-  -d card[exp_month]=12 \
-  -d card[exp_year]=2030 \
-  -d card[cvc]=123
-```
-
-```javascript
-var stripe = require('stripe')(
-  '{{your_stripe_test_key}}'
-);
-
-stripe.tokens.create({
-  card: {
-    number: '4000000000000259',
-    exp_month: 12,
-    exp_year: 2030,
-    cvc: '123'
-  }
-}, function (err, token) {
-  // ...
-});
-```
-
-```python
-import stripe
-stripe.api_key = '{{your_stripe_test_key}}'
-
-stripe.Token.create(
-  card={
-    "number": "4000000000000259",
-    "exp_month": 12,
-    "exp_year": 2030,
-    "cvc": "123"
-  },
-)
-```
-
-```ruby
-require 'stripe'
-Stripe.api_key = '{{your_stripe_test_key}}'
-
-Stripe::Token.create(
-  :card => {
-    :number => '4000000000000259',
-    :exp_month => 4,
-    :exp_year => 2030,
-    :cvc => '314'
-  },
-)
-```
-
-```go
-stripe.Key = "{{your_stripe_test_key}}"
-
-t, err := token.New(&stripe.TokenParams{
-  Card: &stripe.CardParams{
-        Number: "4000000000000259",
-        Month:  "12",
-        Year:   "2030",
-        CVC:    "123",
-    },
-})
-```
-
-```java
-Stripe.apiKey = "{{your_stripe_test_key}}";
-
-Map<String, Object> tokenParams = new HashMap<String, Object>();
-Map<String, Object> cardParams = new HashMap<String, Object>();
-cardParams.put("number", "4000000000000259");
-cardParams.put("exp_month", 12);
-cardParams.put("exp_year", 2030);
-cardParams.put("cvc", "123");
-tokenParams.put("card", cardParams);
-
-Token.create(tokenParams);
-```
+> 1) Use the Stripe test token for the card with the dispute trigger code, `tok_createDispute`. Stripe no longer accepts raw card numbers in API requests, so use test tokens rather than creating a token from card details.
 
 > 2) Attach that token to a Stripe customer, for easy reuse later.
 
@@ -208,7 +127,7 @@ Token.create(tokenParams);
 curl https://api.stripe.com/v1/customers \
   -u {{your_stripe_test_key}}: \
   -d description="Always disputes charges" \
-  -d source={{token_from_step_1}}
+  -d source=tok_createDispute
 ```
 
 ```javascript
@@ -218,7 +137,7 @@ var stripe = require('stripe')(
 
 stripe.customers.create({
   description: 'Always disputes charges',
-  source: '{{token_from_step_1}}'
+  source: 'tok_createDispute'
 }, function (err, customer) {
   // ...
 });
@@ -230,7 +149,7 @@ stripe.api_key = '{{your_stripe_test_key}}'
 
 stripe.Customer.create(
   description="Always disputes charges",
-  source="{{token_from_step_1}}"
+  source="tok_createDispute"
 )
 ```
 
@@ -240,7 +159,7 @@ Stripe.api_key = '{{your_stripe_test_key}}'
 
 Stripe::Customer.create(
   :description => 'Always disputes charges',
-  :source => '{{token_from_step_1}}'
+  :source => 'tok_createDispute'
 )
 ```
 
@@ -250,7 +169,7 @@ stripe.Key = "{{your_stripe_test_key}}"
 customerParams := &stripe.CustomerParams{
   Desc: "Always disputes charges",
 }
-customerParams.SetSource("{{token_from_step_1}}")
+customerParams.SetSource("tok_createDispute")
 c, err := customer.New(customerParams)
 ```
 
@@ -259,7 +178,7 @@ Stripe.apiKey = "{{your_stripe_test_key}}";
 
 Map<String, Object> customerParams = new HashMap<String, Object>();
 customerParams.put("description", "Always disputes charges");
-customerParams.put("source", "{{token_from_step_1}}");
+customerParams.put("source", "tok_createDispute");
 
 Customer.create(customerParams);
 ```
