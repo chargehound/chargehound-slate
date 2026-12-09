@@ -10,8 +10,8 @@ A dispute object is:
 | Field                | Type       | Description                                                                                 |
 | ---------------------|------------|---------------------------------------------------------------------------------------------|
 | id                   | string     | A unique identifier for the dispute. This id is set by the payment processor of the dispute. |
-| state                | string     | State of the dispute. One of `needs_response`,`submitted`, `under_review`, `won`, `lost`, `warning_needs_response`, `warning_under_review`, `warning_closed` , `response_disabled`, `charge_refunded`, `requires_review`, `accepted`, `queued`. |
-| reason               | string     | Reason for the dispute. One of `general`, `fraudulent`, `duplicate`, `subscription_canceled`, `product_unacceptable`, `product_not_received`, `unrecognized`, `credit_not_processed`, `incorrect_account_details`, `insufficient_funds`, `bank_cannot_process`, `debit_not_authorized`, `goods_services_returned_or_refused`, `goods_services_cancelled`, `transaction_amount_differs`, `retrieved`, `customer_initiated` | 
+| state                | string     | State of the dispute. One of `needs_response`,`compiling_evidence`,`submitted`, `under_review`, `won`, `lost`, `warning_needs_response`, `warning_under_review`, `warning_closed` , `response_disabled`, `charge_refunded`, `accepted`, `queued`. |
+| reason               | string     | Reason for the dispute. One of `general`, `fraudulent`, `duplicate`, `subscription_canceled`, `product_unacceptable`, `product_not_received`, `unrecognized`, `credit_not_processed`, `incorrect_account_details`, `insufficient_funds`, `bank_cannot_process`, `debit_not_authorized`, `goods_services_returned_or_refused`, `goods_services_cancelled`, `transaction_amount_differs`, `retrieval`, `customer_initiated`, `payment_by_other_means` | 
 | charged_at           | string     | ISO 8601 timestamp - when the charge was made.                                              |
 | disputed_at          | string     | ISO 8601 timestamp - when the charge was disputed.                                          |
 | due_by               | string     | ISO 8601 timestamp - when dispute evidence needs to be disputed by.                         |
@@ -20,7 +20,7 @@ A dispute object is:
 | submitted_count      | integer    | Number of times the dispute evidence has been submitted.                                    |
 | template             | string     | Id of the template attached to the dispute.                                                 |
 | fields               | dictionary | Evidence fields attached to the dispute.                                                    |
-| missing_fields       | dictionary | Any fields required by the template that have not yet been provided.                        |
+| missing_fields       | dictionary | Fields from the template that have not yet been provided. Required fields have `"required": true` and must be provided before the dispute can be submitted. Optional fields have `"required": false` and do not prevent submission, but if a template uses an optional field as if it were required and no value is provided, the request returns a 400 error. |
 | products             | array      | A list of products in the disputed order. (See [Product data](#product-data) for details.) |
 | correspondence       | array      | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | charge               | string     | Id of the disputed charge. This id is set by the payment processor of the dispute. |
@@ -42,9 +42,9 @@ A dispute object is:
 | account_id           | string     | The account id for Connected accounts that are charged directly through Stripe (if any). (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | created              | string     | ISO 8601 timestamp - when the dispute was created in Chargehound. |
 | updated              | string     | ISO 8601 timestamp - when the dispute was last updated in Chargehound. |
-| source               | string     | The source of the dispute. One of `mock`, `api`, `braintree`, `vantiv`, `adyen`, `worldpay`, `paypal`, `amex`, 'checkout', or `stripe` |
-| processor            | string     | The payment processor of the dispute. One of `braintree`, `vantiv`, `adyen`, `worldpay`, `paypal`, `amex`, 'checkout', or `stripe`     |
-| kind                 | string     | The kind of the dispute. One of `chargeback`, `pre_arbitration` or `retrieval` |
+| source               | string     | The source of the dispute. One of `mock`, `api`, `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `checkout`, `chase`, `klarna`, `dlocal`, or `stripe` |
+| processor            | string     | The payment processor of the dispute. One of `braintree`, `vantiv`, `adyen`, `worldpay`, `worldpay_portal`, `paypal`, `amex`, `checkout`, `chase`, `klarna`, `dlocal`, or `stripe`     |
+| kind                 | string     | The kind of the dispute. One of `chargeback`, `pre_arbitration`, `retrieval` or `arbitration` |
 | reference_url        | string     | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
 
 ## Submitting a dispute
@@ -217,14 +217,15 @@ The dispute will be in the `submitted` state if the submit was successful.
 | Parameter      | Type       | Required?  | Description |
 | -------------  | ---------  |------------|-----------------------------------------------------------------------------------------------------------------------|
 | template       | string     | optional   | The id of the template to use. |
-| fields         | dictionary | optional   | Key value pairs to hydrate the template's evidence fields. |
+| fields         | dictionary | optional   | Key value pairs to hydrate the template's evidence fields. Values must be simple values; nested lists or dictionaries are rejected with a 400 error. |
 | products       | array      | optional   | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
+| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree disputes](#braintree-disputes) for details.) |
+| chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | queue | boolean | optional | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force | boolean | optional | Skip the manual review filters or submit a dispute in manual review. (See [Manual review](#manual-review) for details.) |
-| charge | string | optional | You will need to send the transaction id if the payment processor is Braintree. (See [Braintree disputes](#braintree-disputes) for details.) |
 | account    | string     | optional   | Id of the connected account for this dispute (if multiple accounts are connected). View your connected accounts in the Chargehound dashboard settings page [here](/dashboard/settings/processors). |
 | customer_name  | string     | optional   | Update the customer name. Will also update the customer name in the evidence fields. (Deprecated, set the "customer_name" attribute in the fields object). |
 | customer_email | string     | optional   | Update the customer email. Will also update the customer email in the evidence fields. Must be a valid email address. (Deprecated, set the "customer_name" attribute in the fields object). |
@@ -232,11 +233,45 @@ The dispute will be in the `submitted` state if the submit was successful.
 | user_id | string | optional | The account id for Connected accounts that are charged directly through Stripe (if any). (Deprecated, use "account_id" instead). |
 
 
+Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1`, `false`, `no`, `n` or `0`. Any other value returns a 400 error.
+
+### Response status codes
+
+| Status | Description |
+| ------ | ----------- |
+| 201 Created | The dispute was submitted. If the dispute is held in the `compiling_evidence` state instead of being sent to the payment processor, the evidence is saved and the response is still 201. The dispute stays in `compiling_evidence`. |
+| 202 Accepted | The request was processed but the dispute was not submitted. This happens when the dispute was queued for submission (the dispute is in the `queued` state), when the dispute needs manual review and `force` was not set, or, for API version 2020-02-28 and later, when the dispute is in the `accepted` state and `force` was not set. |
+
+Set `force` to `true` to submit a dispute that is held for manual review. A dispute that has already been submitted once can be submitted again without `force`.
+
+### Editable states
+
+A dispute can only be updated or submitted while it is in the `needs_response`, `warning_needs_response`, `compiling_evidence`, `queued` or `accepted` state. Otherwise the request returns a 400 error with one of these types:
+
+| Error type | When |
+| ---------- | ---- |
+| `dispute_closed` | The dispute is `won` or `lost`. |
+| `dispute_overdue` | The dispute is past its due date. Disputes from Stripe, Vantiv, Worldpay Portal and PayPal can still be updated and submitted after the due date. |
+| `dispute_submitted` | The response was already submitted and is with the payment processor. |
+
 ### Possible errors
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
+| 400 Bad Request      | The dispute can no longer be edited (`dispute_closed`, `dispute_overdue` or `dispute_submitted`). See [Editable states](#editable-states). |
+
+### Response file size limits
+
+The response document Chargehound generates must fit within the file size limit of the payment processor it is submitted to.
+
+| Processor | Maximum size |
+| --------- | ------------ |
+| Stripe | 8 MiB |
+| PayPal | 5 MiB |
+| Braintree, Checkout, Worldpay | 4 MiB |
+| Standalone (API) and dLocal | 1 MiB |
+| All other processors | 2 MiB |
 
 ## Creating a dispute
 
@@ -342,7 +377,6 @@ DisputesList result = chargehound.disputes.list(params);
       "customer": "cus_123",
       "updated": null,
       "currency": "usd",
-      "missing_fields": {},
       "address_zip_check": "pass",
       "closed_at": null,
       "id": "dp_123",
@@ -358,7 +392,6 @@ DisputesList result = chargehound.disputes.list(params);
       "is_charge_refundable": false,
       "cvc_check": "unavailable",
       "customer_email": "susie@example.com",
-      "account_id": null,
       "address_line1_check": "pass",
       "object": "dispute",
       "customer_purchase_ip": null,
@@ -370,7 +403,6 @@ DisputesList result = chargehound.disputes.list(params);
       "address_zip": null,
       "submitted_at": null,
       "created": "2016-09-18T20:38:51",
-      "url": "/v1/disputes/dp_123",
       "fields": {},
       "charged_at": "2016-09-18T20:38:51",
       "products": [],
@@ -695,13 +727,14 @@ You can update the template and the fields on a dispute.
 | Parameter      | Type       | Required?  | Description |
 | -------------  | ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
 | template       | string     | optional   | The id of the template to use. |
-| fields         | dictionary | optional   | Key value pairs to hydrate the template's evidence fields. |
+| fields         | dictionary | optional   | Key value pairs to hydrate the template's evidence fields. Values must be simple values; nested lists or dictionaries are rejected with a 400 error. |
 | products       | array      | optional   | List of products the customer purchased. (See [Product data](#product-data) for details.) |
 | correspondence | array      | optional   | A list of communications with the customer. (See [Customer correspondence](#customer-correspondence) for details.)              |
 | past_payments  | array      | optional   | History of the customer's valid, non-disputed transactions using the same card. (See [Past payments](#past-payments) for details.) |
-| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. |
+| reference_url  | string     | optional   | Custom URL with dispute information, such as the dispute or charge in your company dashboard. Cannot be longer than 250 characters. |
+| charge         | string     | optional   | The id of the disputed transaction. Required for Braintree accounts that are not connected to the Braintree disputes API. (See [Braintree disputes](#braintree-disputes) for details.) |
+| chargeback_rep_fee | integer | optional | The chargeback representment fee in USD cents, such as `1000` for $10.00. It is used in the win fee calculation for accounts configured to account for representment fees. A value of `0` or `null` is ignored. |
 | account_id | string     | optional   | Set the account id for accounts that are charged directly through Stripe. (See [Stripe charging directly](#stripe-charging-directly) for details.) |
-| charge | string     | optional   | You will need to send the transaction id if the payment processor is Braintree. (See [Braintree disputes](#braintree-disputes) for details.) |
 | submit | boolean | optional | Submit dispute evidence immediately after update. If the submit fails, updated fields will still be saved. |
 | queue | boolean | optional | Queue the dispute for submission. (See [Queuing for submission](#queuing-for-submission) for details.) |
 | force | boolean | optional | Skip the manual review filters or submit a dispute in manual review. (See [Manual review](#manual-review) for details.) |
@@ -710,17 +743,22 @@ You can update the template and the fields on a dispute.
 | user_id | string | optional | The account id for Connected accounts that are charged directly through Stripe (if any). (Deprecated, use "account_id" instead). |
 
 
+Boolean parameters (`submit`, `queue` and `force`) accept `true`, `yes`, `y`, `1`, `false`, `no`, `n` or `0`. Any other value returns a 400 error.
+
 ### Possible errors
 
 | Error code           | Description                                                          |
 | ---------------------|-------------------------------------------------                     |
-| 400 Bad Request      | Dispute has no template, or missing fields required by the template. |
+| 400 Bad Request      | Dispute has no template, is missing fields required by the template, or the template uses an optional field that has no value. |
+| 400 Bad Request      | The dispute can no longer be edited (`dispute_closed`, `dispute_overdue` or `dispute_submitted`). See [Editable states](#editable-states). |
 
 ## Queuing for submission
 
 Queuing a dispute for submission allows you to stage evidence that will be automatically submitted at a later time. Typically a payment processor only allows a dispute response to be submitted once, making it impossible to edit the response. Queuing a dispute for submission allows you to make changes to the dispute's response while being confident that the dispute will be submitted on time. 
 
 You can queue a dispute by setting the `queue` parameter to `true` when making a request to [submit](#submitting-a-dispute) or [create](#creating-a-dispute-via-api) a dispute. The dispute will be in the `queued` state if the request was successful.
+
+The request returns a 202 status. The response is generated when the dispute is queued. Later updates to the dispute are saved but are not included in the queued response; submit the dispute again to change it. If the dispute is already past due, it is submitted immediately instead of being queued.
 
 ## Accepting a dispute
 
@@ -1242,13 +1280,13 @@ chargehound.disputes.update("dp_123",
 | sent         | string            | optional  |When the email was sent.|
 | subject      | string            | required  |The email subject line.|
 | body         | string            | required  |The email body, as plain text.|
-| caption      | string            | optional  |A description of the email.|
+| caption      | string            | required  |A description of the email.|
 
 ## Past payments
 
 Showing a history of valid transactions with a customer can serve as evidence that their disputed transaction was also a valid transaction. Typically, Chargehound can automatically fetch past payments from your payment processor. <b>Generally, you do not need to set past payment information yourself.</b> 
 
-The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 10 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
+The past payments provided to our API should be successful, non-disputed transactions that used the same credit card as the disputed transaction. The past payment list should not include more than 500 payments. You can update the past payment history when [updating](#updating-a-dispute) or [submitting](#submitting-a-dispute) the dispute. Each payment has the following properties:
 
 > Example usage:
 
@@ -1397,6 +1435,8 @@ chargehound.disputes.update("dp_123",
 | amount       | integer           | required  |The amount of the transaction, in cents (or other minor currency unit.)        |
 | currency     | string            | required  |A 3 character ISO currency code. |
 | charged_at   | string or integer | required  |The date of the transaction, as a formatted string or Unix timestamp. |
+| card_last_four | string          | optional  |The last four digits of the card used for the transaction (at most 4 characters). |
+| succeeded    | boolean           | optional  |Whether the transaction succeeded. |
 
 ## Manual review
 
