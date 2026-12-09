@@ -15,6 +15,7 @@ includes:
   - disputes
   - integration
   - 2025-05-15/webhooks
+  - klarna
   - standalone
   - braintree_direct
   - data_requests
