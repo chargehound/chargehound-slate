@@ -805,6 +805,12 @@ chargehound.disputes.submit("{{dispute_from_step_1}}");
 
 Because Chargehound creates live mode disputes with [webhooks](https://docs.checkout.com/reporting-and-insights/webhooks) from Checkout, testing end to end requires creating a dispute in Checkout. You can do this by creating a charge with a [test card that simulates a dispute](https://docs.checkout.com/testing/disputes-testing). If you have a test environment, you can create a charge there to simulate a dispute end to end in your system. You can also create a charge with the Checkout API or from the Checkout dashboard.
 
+## Testing with Klarna
+
+If you have a Klarna playground account, you can test your integration using Chargehound's test mode and the Klarna playground. First, connect your playground account to Chargehound in test mode from the settings page [here](https://www.chargehound.com/dashboard/settings/processors). Test mode disputes are created from the playground, and evidence is submitted to the playground API, so nothing reaches production. Create the dispute in the Klarna playground, then check that it appears in Chargehound in `needs_response` once Klarna asks for evidence.
+
+Test and live connections are separate, so connect your live Klarna account only when you are ready to receive real disputes.
+
 ## Responding to your backlog
 
 Before integrating with Chargehound you might have accrued a dispute backlog, but you can easily respond to all of those disputes by writing a simple script and running it as the final integration step.
