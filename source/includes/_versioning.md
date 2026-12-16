@@ -105,7 +105,7 @@ Beginning with this release, the payload now also includes the `status` field, w
 
 In this API version, we changed the behavior of the webhook `dispute.closed` event.
 
-In older versions, a `dispute.closed` notification would only be sent if Chargehound submitted the dispute. Starting with this version, the `dispute.closed` notification will be sent for all closed disputes, whether Chargehound submitted evidence or not, to every webhook endpoint subscribed to the `dispute.closed` event.
+In older versions, a `dispute.closed` notification would only be sent if Chargehound submitted the dispute. Starting with this version, the `dispute.closed` notification will be sent for all closed disputes, whether Chargehound submitted evidence or not, to every webhook endpoint that is subscribed to the `dispute.closed` event and set to version 2021-09-15 or later.
 
 ### Version 2020-02-28
 
