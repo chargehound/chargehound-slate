@@ -335,7 +335,7 @@ Also echo the identifiers used for matching: `amount`, `charged_at`, `card_last_
 | Delivery or location | `shipping_address`, `geo_latitude` with `geo_longitude` |
 | Additional identity | `email`, `user_id`, `billing_address` |
 
-Send only values that are valid. A field that is missing, empty or outside its [limit](#field-formats-and-limits) counts as absent, so keep at least one valid field in each category.
+Send only values that are valid. A field that is missing, empty or shorter than its [minimum](#field-formats-and-limits) counts as absent, so keep at least one valid field in each category.
 
 **Optional, strengthens the case:** `phone`, `device_name`, `tax`, `shipping_amount`, `unit_price`, `quantity`, `txn_type` and any other order or customer detail you have.
 
@@ -353,20 +353,22 @@ Send only values that are valid. A field that is missing, empty or outside its [
 | postalCode | string | 10 | Postal or ZIP code. |
 | country | string | 80 | Country. |
 
-All address values must be strings. For example, send `postalCode` as `"02134"`, not a number. Unknown keys, blank values and non-string values are ignored. A `postalCode` longer than 10 characters is dropped, not shortened. A string in place of an object is ignored.
+All address values must be strings. For example, send `postalCode` as `"02134"`, not a number. Unknown keys, blank values and non-string values are ignored. A value longer than its maximum length is cut to it, `postalCode` included, so keep values within the limits. A string in place of an object is ignored.
 
 ### Field formats and limits
 
-Mastercard enforces a length limit on each field. For an optional field, **omit it** when the value is outside its limit or you have nothing valid to send. Do not send blank strings, `null` or truncated values, because a cut-off value is wrong data. Chargehound drops an optional field that is outside its limit.
+Mastercard enforces a length limit on each field. Send values within these limits.
 
-A required field outside its limit cannot be repaired, so Chargehound answers Mastercard with `TRANSACTION_NOT_FOUND` for that lookup. Check these before you return a match.
+A value longer than its maximum is cut to it, and the lookup is still answered `TRANSACTION_FOUND`. This applies to required and optional fields alike. A cut value is no longer your original data (a shortened order ID, email or amount is wrong), so check lengths before you return a match.
+
+A value shorter than its minimum cannot be repaired, so Chargehound omits it. For an optional field, omit it yourself when you have nothing valid to send, and do not send blank strings or `null`. A required field that is missing, blank or too short is omitted, and Mastercard rejects the response for that lookup, so make sure the required fields are always valid.
 
 | Field | Limit | Required |
 | ----- | ----- | -------- |
 | id | 1 to 50 characters | Yes |
 | order_date | ISO 8601 UTC with seconds, 20 characters, for example `2020-06-18T17:11:05Z` | Yes |
 | subtotal, total | up to 12 characters, minor units | Yes |
-| currency | 3 characters | Yes |
+| currency | 3-character string, for example `USD` | Yes |
 | product_name | 1 to 100 characters | Yes |
 | item_description | up to 1000 characters | No |
 | unit_price | up to 12 characters, minor units | No |
