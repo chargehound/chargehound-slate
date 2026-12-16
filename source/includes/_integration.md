@@ -105,7 +105,7 @@ In order to automatically submit responses whenever you get a dispute, you will 
 
 ### Testing webhooks
 
-You can create a test mode [webhook](#webhooks) in the Chargehound dashboard on the webhooks & API tab of your team settings page [here](https://www.chargehound.com/dashboard/settings/api#webhook-urls). The webhook will only send notifications for disputes created in the Chargehound test mode. For testing locally, we recommend using a tool like [ultrahook](http://www.ultrahook.com/) to forward the webhooks to a development machine. Once you have tested, remember to configure a live mode webhook.
+You can create a test mode [webhook](#webhooks) in the Chargehound dashboard on the webhooks & API tab of your team settings page [here](https://www.chargehound.com/dashboard/settings/api#webhooks). The webhook will only send notifications for disputes created in the Chargehound test mode. For testing locally, we recommend using a tool like [ultrahook](http://www.ultrahook.com/) to forward the webhooks to a development machine. Once you have tested, remember to configure a live mode webhook.
 
 ## Using a job queue
 
@@ -119,88 +119,7 @@ You can create a dispute from the Chargehound dashboard when in test mode by cli
 
 ## Testing with Stripe
 
-> 1) Create a token for a card with the dispute trigger code.
-
-```sh
-curl https://api.stripe.com/v1/tokens \
-  -u {{your_stripe_test_key}}: \
-  -d card[number]=4000000000000259 \
-  -d card[exp_month]=12 \
-  -d card[exp_year]=2020 \
-  -d card[cvc]=123
-```
-
-```javascript
-var stripe = require('stripe')(
-  '{{your_stripe_test_key}}'
-);
-
-stripe.tokens.create({
-  card: {
-    number: '4000000000000259',
-    exp_month: 12,
-    exp_year: 2020,
-    cvc: '123'
-  }
-}, function (err, token) {
-  // ...
-});
-```
-
-```python
-import stripe
-stripe.api_key = '{{your_stripe_test_key}}'
-
-stripe.Token.create(
-  card={
-    "number": "4000000000000259",
-    "exp_month": 12,
-    "exp_year": 2020,
-    "cvc": "123"
-  },
-)
-```
-
-```ruby
-require 'stripe'
-Stripe.api_key = '{{your_stripe_test_key}}'
-
-Stripe::Token.create(
-  :card => {
-    :number => '4000000000000259',
-    :exp_month => 4,
-    :exp_year => 2020,
-    :cvc => '314'
-  },
-)
-```
-
-```go
-stripe.Key = "{{your_stripe_test_key}}"
-
-t, err := token.New(&stripe.TokenParams{
-  Card: &stripe.CardParams{
-        Number: "4000000000000259",
-        Month:  "12",
-        Year:   "2020",
-        CVC:    "123",
-    },
-})
-```
-
-```java
-Stripe.apiKey = "{{your_stripe_test_key}}";
-
-Map<String, Object> tokenParams = new HashMap<String, Object>();
-Map<String, Object> cardParams = new HashMap<String, Object>();
-cardParams.put("number", "4000000000000259");
-cardParams.put("exp_month", 12);
-cardParams.put("exp_year", 2020);
-cardParams.put("cvc", "123");
-tokenParams.put("card", cardParams);
-
-Token.create(tokenParams);
-```
+> 1) Use the Stripe test token for the card with the dispute trigger code, `tok_createDispute`. Stripe no longer accepts raw card numbers in API requests, so use test tokens rather than creating a token from card details.
 
 > 2) Attach that token to a Stripe customer, for easy reuse later.
 
@@ -208,7 +127,7 @@ Token.create(tokenParams);
 curl https://api.stripe.com/v1/customers \
   -u {{your_stripe_test_key}}: \
   -d description="Always disputes charges" \
-  -d source={{token_from_step_1}}
+  -d source=tok_createDispute
 ```
 
 ```javascript
@@ -218,7 +137,7 @@ var stripe = require('stripe')(
 
 stripe.customers.create({
   description: 'Always disputes charges',
-  source: '{{token_from_step_1}}'
+  source: 'tok_createDispute'
 }, function (err, customer) {
   // ...
 });
@@ -230,7 +149,7 @@ stripe.api_key = '{{your_stripe_test_key}}'
 
 stripe.Customer.create(
   description="Always disputes charges",
-  source="{{token_from_step_1}}"
+  source="tok_createDispute"
 )
 ```
 
@@ -240,7 +159,7 @@ Stripe.api_key = '{{your_stripe_test_key}}'
 
 Stripe::Customer.create(
   :description => 'Always disputes charges',
-  :source => '{{token_from_step_1}}'
+  :source => 'tok_createDispute'
 )
 ```
 
@@ -250,7 +169,7 @@ stripe.Key = "{{your_stripe_test_key}}"
 customerParams := &stripe.CustomerParams{
   Desc: "Always disputes charges",
 }
-customerParams.SetSource("{{token_from_step_1}}")
+customerParams.SetSource("tok_createDispute")
 c, err := customer.New(customerParams)
 ```
 
@@ -259,7 +178,7 @@ Stripe.apiKey = "{{your_stripe_test_key}}";
 
 Map<String, Object> customerParams = new HashMap<String, Object>();
 customerParams.put("description", "Always disputes charges");
-customerParams.put("source", "{{token_from_step_1}}");
+customerParams.put("source", "tok_createDispute");
 
 Customer.create(customerParams);
 ```
@@ -269,7 +188,7 @@ Customer.create(customerParams);
 ```sh
 curl https://api.stripe.com/v1/charges \
   -u {{your_stripe_test_key}}: \
-  -d amount=701 \
+  -d amount=400 \
   -d currency=usd \
   -d customer={{customer_from_step_2}} \
   -d description="Triggering a dispute"
@@ -283,7 +202,7 @@ var stripe = require('stripe')(
 stripe.charges.create({
   amount: 400,
   currency: 'usd',
-  source: '{{customer_from_step_2}}', // obtained with Stripe.js
+  customer: '{{customer_from_step_2}}',
   description: 'Charge for test@example.com'
 }, function (err, charge) {
   // ...
@@ -307,7 +226,7 @@ require 'stripe'
 Stripe.api_key = '{{your_stripe_test_key}}'
 
 Stripe::Charge.create(
-  :amount => 701,
+  :amount => 400,
   :currency => 'usd',
   :customer => '{{customer_from_step_2}}',
   :description => 'Triggering a dispute'
@@ -322,7 +241,7 @@ chargeParams := &stripe.ChargeParams{
   Currency: "usd",
   Desc: "Triggering a dispute",
 }
-chargeParams.SetSource("{{customer_from_step_2}}")
+chargeParams.Customer = "{{customer_from_step_2}}"
 ch, err := charge.New(chargeParams)
 ```
 
@@ -333,7 +252,7 @@ Map<String, Object> chargeParams = new HashMap<String, Object>();
 chargeParams.put("amount", 400);
 chargeParams.put("currency", "usd");
 chargeParams.put("description", "Triggering a dispute");
-chargeParams.put("source", "{{customer_from_step_2}}");
+chargeParams.put("customer", "{{customer_from_step_2}}");
 
 Charge.create(chargeParams);
 ```
@@ -597,14 +516,14 @@ curl https://api.sandbox.paypal.com/v2/checkout/orders \
 > 3) Using your Paypal facilitator API key, capture the payment.
 
 ```sh
-curl-X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
+curl -X POST https://api.sandbox.paypal.com/v2/checkout/orders/{{order_id_from_step_1}}/capture \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer {{your_paypal_access_key}}"
 ```
 
 > 4) As the Paypal buyer account, find the transaction in your [activity](https://www.sandbox.paypal.com/myaccount/transactions). Click "Report a problem". Click "I want to report unauthorized activity". Fill out any details, it's not important what they are. You can skip the change password step. You can view the resulting dispute in the [resolution center](https://www.sandbox.paypal.com/disputes/).
 
-> 5) You can fetch the dispute in Chargehound using the Paypal ID. Remember, it takes on average 3-5 hours for the dispute to appear in Chargehound.
+> 5) You can fetch the dispute in Chargehound using the Paypal ID. Most Paypal disputes appear in Chargehound within 6 hours, but some take a day or longer. If you get a 404, wait and try again.
 
 ```sh
 curl https://api.chargehound.com/v1/disputes/{{dispute_from_step_4}} \
@@ -703,11 +622,11 @@ If you have a Paypal sandbox, you can test your integration using Chargehound's 
 
 Testing end to end requires creating a dispute in Paypal. You can do this by creating a transaction from a sandbox PayPal [buyer account](https://developer.paypal.com/tools/sandbox/accounts/#create-a-personal-sandbox-account) and disputing the transaction. Be sure to follow the steps given here exactly. It is important that you choose the correct reason for filing a dispute. You want to create a Chargeback in Paypal. Some dispute reasons will create Paypal Inquiries rather than Chargebacks. 
 
-Be prepared to wait after creating the dispute in Paypal. Unfortunately, Chargehound cannot sync Paypal disputes in real time. Transaction data is not immediately available to us in the Paypal API we use. After a dispute is created in Paypal, you will have to wait between 3-5 hours before it is available in Chargehound. When testing with Paypal's sandbox, it can take even longer.
+Be prepared to wait after creating the dispute in Paypal. Unfortunately, Chargehound cannot sync Paypal disputes in real time. Transaction data is not immediately available to us in the Paypal API we use. After a dispute is created in Paypal, it will not be available in Chargehound right away. Most disputes appear within 6 hours, but some take a day or longer. If the dispute is not there yet, wait and try again. When testing with Paypal's sandbox, it can take even longer.
 
 ## Testing with Checkout
 
-> 1) Create a payment with a [dispute trigger](https://docs.checkout.com/testing/disputes-testing).
+> 1) Create a payment with a [dispute trigger](https://www.checkout.com/docs/testing/disputes-testing).
 
 > 2) Once the dispute is created in Checkout, you will see it mirrored in Chargehound.
 
@@ -803,7 +722,7 @@ Chargehound chargehound = new Chargehound("{{your_chargehound_test_key}}");
 chargehound.disputes.submit("{{dispute_from_step_1}}");
 ```
 
-Because Chargehound creates live mode disputes with [webhooks](https://docs.checkout.com/reporting-and-insights/webhooks) from Checkout, testing end to end requires creating a dispute in Checkout. You can do this by creating a charge with a [test card that simulates a dispute](https://docs.checkout.com/testing/disputes-testing). If you have a test environment, you can create a charge there to simulate a dispute end to end in your system. You can also create a charge with the Checkout API or from the Checkout dashboard.
+Because Chargehound creates live mode disputes with [webhooks](https://www.checkout.com/docs/developer-resources/webhooks) from Checkout, testing end to end requires creating a dispute in Checkout. You can do this by creating a charge with a [test card that simulates a dispute](https://www.checkout.com/docs/testing/disputes-testing). If you have a test environment, you can create a charge there to simulate a dispute end to end in your system. You can also create a charge with the Checkout API or from the Checkout dashboard.
 
 ## Responding to your backlog
 
@@ -860,6 +779,7 @@ def respond_to_backlog(starting_after_id=None):
 
   for dispute in res['data']:
     # Submit the dispute.
+    pass
 
   if res['has_more']:
     # Recurse to address all of the open disputes.

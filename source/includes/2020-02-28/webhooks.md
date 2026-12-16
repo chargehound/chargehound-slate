@@ -1,10 +1,10 @@
 # Webhooks
 
-Webhooks let you register a URL that Chargehound will notify when an event occurs. You might want to use webhooks to be notified when a dispute is created so that you can automatically submit a response. You can configure your webhook URLs on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhook-settings), clicking *Add webhook URL* on that page reveals a form to add a new URL for receiving webhooks. You can select what events you would like to receive a notification for. The events are `dispute.created`, `dispute.updated`, `dispute.submitted`, `dispute.closed` and `dispute.response.generated`.
+Webhooks let you register a URL that Chargehound will notify when an event occurs. You might want to use webhooks to be notified when a dispute is created so that you can automatically submit a response. You can configure your webhook URLs on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhooks), clicking *Add webhook URL* on that page reveals a form to add a new URL for receiving webhooks. You can select what events you would like to receive a notification for. The events are `dispute.created`, `dispute.updated`, `dispute.submitted`, `dispute.closed` and `dispute.response.generated`.
 
 ## Static IP addresses
 
-If you need to allowlist individual IP addresses in your firewall you can opt to have webhook calls sent from a fixed range of IP addresses on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhook-settings). 
+If you need to allowlist individual IP addresses in your firewall you can opt to have webhook calls sent from a fixed range of IP addresses on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhooks). 
 
 > Webhook calls will then be sent from one of the following IP addresses if you opt to use a static IP:
 
@@ -22,7 +22,7 @@ To acknowledge successful receipt of a webhook, your endpoint should return a `2
 
 ## Test webhook
 
-A test webhook can be triggered from your [settings page](https://www.chargehound.com/dashboard/settings/api#webhook-settings) when adding or editing a webhook. The test webhook is intended to help you verify your webhook URL, test webhooks will only be sent when you trigger them. The test webhook "type" will always be "test", "livemode" will match the mode of the webhook, and the ID will be randomly generated.
+A test webhook can be triggered from your [settings page](https://www.chargehound.com/dashboard/settings/api#webhooks) when adding or editing a webhook. The test webhook is intended to help you verify your webhook URL, test webhooks will only be sent when you trigger them. The test webhook "type" will always be "test", "livemode" will match the mode of the webhook, and the ID will be randomly generated.
 
 > Example request:
 
@@ -174,6 +174,6 @@ The webhook object is:
 | livemode | boolean | Is this a test or live mode dispute. |
 | dispute | string | The id of the dispute. |
 | charge | string| The id of the disputed charge. |
-| response_url | string | The URL of the generated response PDF. This URL is a temporary access URL. |
+| response_url | string | The URL of the generated response PDF. This URL is a temporary access URL that expires after 180 seconds (3 minutes). |
 | evidence | dictionary | Key value pairs for the dispute response evidence object. |
 | account_id | string | The account id for Connected accounts that are charged directly through Stripe (if any). (See [Stripe charging directly](#stripe-charging-directly) for details.) |

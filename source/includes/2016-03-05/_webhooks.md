@@ -1,6 +1,6 @@
 # Webhooks
 
-Webhooks let you register a URL that Chargehound will notify when an event occurs. You might want to use webhooks to be notified when a dispute is created so that you can automatically submit a response. You can configure your webhook URLs on your [team settings page](https://www.chargehound.com/dashboard/settings/api#webhook-urls), clicking *Add webhook URL* on that page reveals a form to add a new URL for receiving webhooks. You can select what events you would like to receive a notification for. The events are `dispute.created`, `dispute.updated`, `dispute.submitted`, `dispute.closed` and `dispute.response.generated`.
+Webhooks let you register a URL that Chargehound will notify when an event occurs. You might want to use webhooks to be notified when a dispute is created so that you can automatically submit a response. You can configure your webhook URLs on your [team settings page](https://www.chargehound.com/dashboard/settings/api#webhooks), clicking *Add webhook URL* on that page reveals a form to add a new URL for receiving webhooks. You can select what events you would like to receive a notification for. The events are `dispute.created`, `dispute.updated`, `dispute.submitted`, `dispute.closed` and `dispute.response.generated`.
 
 ## Responding to a webhook
 
@@ -8,7 +8,7 @@ To acknowledge successful receipt of a webhook, your endpoint should return a `2
 
 ## Static IP addresses
 
-If you need to allowlist individual IP addresses in your firewall you can opt to have webhook calls sent from a fixed range of IP addresses on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhook-settings). 
+If you need to allowlist individual IP addresses in your firewall you can opt to have webhook calls sent from a fixed range of IP addresses on your [settings page](https://www.chargehound.com/dashboard/settings/api#webhooks). 
 
 > Webhook calls will then be sent from one of the following IP addresses if you opt to use a static IP:
 
@@ -153,7 +153,7 @@ The webhook object is:
 | dispute_id | string | The id of the dispute. (Deprecated, use "dispute" instead). |
 | charge | string| The id of the disputed charge. |
 | external_charge | string| The id of the disputed charge. (Deprecated, use "charge" instead). |
-| response_url | string | The URL of the generated response PDF. This URL is a temporary access URL. |
+| response_url | string | The URL of the generated response PDF. This URL is a temporary access URL that expires after 180 seconds (3 minutes). |
 | evidence | dictionary | Key value pairs for the dispute response evidence object. |
 | account_id | string | The account id for Connected accounts that are charged directly through Stripe (if any). (See [Stripe charging directly](#stripe-charging-directly) for details.) |
 | user_id | string | The account id for Connected accounts that are charged directly through Stripe (if any). (Deprecated, use "account_id" instead). |
